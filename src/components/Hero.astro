@@ -5,24 +5,24 @@ import Icon from './Icon.astro';
 
 <section id="inicio" class="relative isolate min-h-[100svh] pt-[72px] sm:pt-[84px]">
   <div
-    class="container-editorial relative z-10 flex min-h-[calc(100svh-72px)] flex-col justify-between gap-10 pb-8 pt-8 sm:min-h-[calc(100svh-84px)] sm:gap-14 sm:pb-10 sm:pt-12 lg:pt-16 min-[820px]:static"
+    class="container-editorial relative z-10 flex min-h-[calc(100svh-72px)] flex-col justify-between gap-8 pb-6 pt-6 sm:min-h-[calc(100svh-84px)] sm:gap-14 sm:pb-10 sm:pt-12 lg:pt-16 min-[820px]:static"
   >
-    <div data-parallax-text class="will-change-transform">
+    <div data-parallax-text class="order-1 will-change-transform">
       <div class="hero-eyebrow-anim flex flex-wrap items-center gap-3">
         <span class="meta">Portfolio 2026</span>
         <span class="h-px w-8 bg-line" aria-hidden="true"></span>
         <span class="meta">{site.location}</span>
       </div>
 
-      <h1 class="mt-4 font-sans tracking-[-0.06em] text-paper sm:mt-6">
+      <h1 class="mt-4 font-sans text-paper sm:mt-6">
         <span
-          class="hero-text-anim block text-[clamp(5rem,13vw,13rem)] font-light leading-[0.77]"
+          class="hero-text-anim block text-[clamp(5rem,13vw,13rem)] font-light leading-[0.77] tracking-[-0.06em]"
           style="--delay: 180ms;"
         >
           Dylan
         </span>
         <span
-          class="hero-text-anim block text-[clamp(5rem,13vw,13rem)] font-extrabold leading-[0.77]"
+          class="hero-text-anim block text-[clamp(5rem,13vw,13rem)] font-extrabold leading-[0.77] tracking-[-0.06em]"
           style="--delay: 280ms;"
         >
           Gómez
@@ -41,7 +41,7 @@ import Icon from './Icon.astro';
 
     <!-- Retrato: placa 3:4 difuminada en los bordes.
          En mobile va en flujo, debajo del nombre; en desktop se centra en el panel derecho. -->
-    <div class="hero-photo-wrap hero-photo-anim">
+    <div class="hero-photo-wrap hero-photo-anim order-3">
       <div data-parallax-photo class="hero-photo-stage">
         <div class="hero-photo-plate">
           <!-- El recorte vive acá: en mobile la foto se amplía y se corre para
@@ -68,7 +68,7 @@ import Icon from './Icon.astro';
       <div class="hero-photo-scrim-left" aria-hidden="true"></div>
     </div>
 
-    <div class="hero-text-anim" style="--delay: 560ms;">
+    <div class="hero-text-anim order-2" style="--delay: 560ms;">
       <div class="section-rule" aria-hidden="true"></div>
 
       <div class="mt-5 grid grid-cols-1 gap-6 sm:mt-6 lg:grid-cols-12 lg:items-start lg:gap-8">

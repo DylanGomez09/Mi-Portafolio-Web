@@ -7,7 +7,7 @@ export default {
         ink: '#050505',
         paper: '#F2F2F0',
         secondary: '#9A9A96',
-        faint: '#5F5F5C',
+        faint: '#7A7A76',
         line: '#262626',
         card: '#0E0E0E',
         edge: '#1D1D1D',

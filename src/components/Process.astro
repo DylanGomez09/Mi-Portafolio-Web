@@ -33,7 +33,7 @@ const total = String(processSteps.length).padStart(2, '0');
               <span class="hidden shrink-0 text-secondary min-[820px]:inline">/ {total}</span>
             </p>
 
-            <h3 class="mt-1.5 text-[1.05rem] font-extrabold leading-[1.15] tracking-[-0.02em] text-paper min-[820px]:mt-5 min-[820px]:text-[1.7rem] min-[820px]:leading-[1.05] min-[820px]:tracking-[-0.03em]">
+            <h3 class="subhead mt-2 min-[820px]:mt-5">
               {step.title}
             </h3>
 
@@ -41,7 +41,7 @@ const total = String(processSteps.length).padStart(2, '0');
               {step.description}
             </p>
 
-            <p class="mt-1.5 flex flex-wrap items-baseline gap-x-1.5 font-mono text-[0.6rem] uppercase leading-relaxed tracking-[0.12em] text-secondary min-[820px]:mt-auto min-[820px]:pt-7 min-[820px]:text-[0.62rem]">
+            <p class="mt-1.5 flex flex-wrap items-baseline gap-x-1.5 font-mono text-[0.75rem] uppercase leading-relaxed tracking-[0.12em] text-secondary min-[820px]:mt-auto min-[820px]:pt-7">
               <span>Entregable</span>
               <span class="text-faint" aria-hidden="true">/</span>
               <span class="text-paper/80">{step.output}</span>

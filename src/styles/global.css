@@ -8,7 +8,7 @@
     --ink: #050505;
     --paper: #f2f2f0;
     --secondary: #9a9a96;
-    --faint: #5f5f5c;
+    --faint: #7a7a76;
     --line: #262626;
     --card: #0e0e0e;
     --edge: #1d1d1d;
@@ -86,11 +86,11 @@
   }
 
   .meta {
-    @apply font-mono text-[0.7rem] font-medium uppercase leading-relaxed tracking-[0.18em] text-secondary;
+    @apply font-mono text-[0.75rem] font-medium uppercase leading-relaxed tracking-[0.18em] text-secondary;
   }
 
   #contacto .meta {
-    font-size: 0.74rem;
+    font-size: 0.78rem;
   }
 
   .section-rule {
@@ -122,6 +122,22 @@
     vertical-align: baseline;
   }
 
+  /* Nivel h3: una sola escala fluida para skills, menciones y proceso. */
+  .subhead {
+    @apply font-semibold tracking-[-0.03em] text-paper;
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  /* Los nombres de proyecto son el contenido principal: un escalón por encima. */
+  .project-name {
+    @apply font-bold tracking-[-0.04em] text-paper;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
   .pill {
     @apply inline-flex items-center justify-center gap-2 rounded-full border border-paper/30 px-5 py-2.5 text-sm font-medium text-paper transition-colors duration-300 ease-editorial hover:border-paper hover:bg-paper hover:text-ink;
   }
@@ -131,7 +147,7 @@
   }
 
   .chip {
-    @apply inline-flex items-center rounded-full border border-edge bg-card px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-secondary;
+    @apply inline-flex items-center rounded-full border border-edge bg-card px-3 py-1.5 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-secondary;
   }
 
   .card-bento {
@@ -173,6 +189,19 @@
 
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+
+  /* El degradado delata que hay más filtros hacia la derecha. */
+  .filter-scroll {
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2rem), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2rem), transparent 100%);
+  }
+
+  @media (min-width: 640px) {
+    .filter-scroll {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
   }
 
   .grain {
