@@ -1,0 +1,127 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { localeOf, localizedPath, translationsFor } from '../../i18n';
+import { breadcrumbSchema, personSchema, webPageSchema, websiteSchema } from '../../lib/seo';
+
+const locale = localeOf(Astro.currentLocale);
+const t = translationsFor(locale);
+const copy = t.ui.privacy;
+
+const title = `${copy.title} | ${t.site.name}`;
+const description = copy.description;
+
+const schema = [
+  personSchema(locale),
+  websiteSchema(locale),
+  webPageSchema({ path: '/privacidad/', name: title, description, locale }),
+  breadcrumbSchema(
+    [
+      { name: copy.breadcrumbHome, path: '/' },
+      { name: copy.breadcrumbPrivacy, path: '/privacidad/' },
+    ],
+    locale,
+  ),
+];
+
+const code = 'font-mono text-[0.86em] text-paper';
+const markup = (value: string) =>
+  value
+    .replaceAll('_clck', `<code class="${code}">_clck</code>`)
+    .replaceAll('_clsk', `<code class="${code}">_clsk</code>`)
+    .replaceAll('Do Not Track', '<span class="text-paper">Do Not Track</span>')
+    .replaceAll(
+      'clarity.ms',
+      '<span class="font-mono text-[0.9em] text-paper">clarity.ms</span>',
+    );
+---
+
+<Layout title={title} description={description} schema={schema}>
+  <main id="contenido" class="relative z-10">
+    <div class="container-editorial py-16 sm:py-20">
+      <a
+        href={localizedPath(locale, '/')}
+        class="link-underline text-[0.8rem] text-secondary transition-colors hover:text-paper"
+      >
+        {copy.back}
+      </a>
+
+      <p class="meta mt-12">{copy.eyebrow}</p>
+      <h1
+        class="mt-3 max-w-3xl text-balance text-[clamp(2.4rem,7vw,4.6rem)] font-light leading-[0.96] tracking-[-0.05em] text-title"
+      >
+        {copy.h1}
+      </h1>
+      <p class="mt-6 max-w-xl text-[1.02rem] leading-relaxed text-secondary">
+        {copy.intro}
+      </p>
+
+      <div class="mt-14 max-w-2xl space-y-10">
+        <section aria-labelledby="medicion">
+          <h2 id="medicion" class="text-[1.05rem] font-extrabold tracking-[-0.02em] text-paper">
+            {copy.whatHeading}
+          </h2>
+          <p class="mt-3 text-[0.98rem] leading-relaxed text-secondary">
+            {copy.whatBody}
+          </p>
+        </section>
+
+        <section aria-labelledby="clarity-info">
+          <h2 id="clarity-info" class="text-[1.05rem] font-extrabold tracking-[-0.02em] text-paper">
+            Microsoft Clarity
+          </h2>
+          <p class="mt-3 text-[0.98rem] leading-relaxed text-secondary" set:html={markup(copy.clarityBody1)}></p>
+          <p class="mt-3 text-[0.98rem] leading-relaxed text-secondary">
+            {copy.clarityIntro}
+            <a
+              href="https://privacy.microsoft.com/privacystatement"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-underline text-paper transition-colors hover:text-secondary"
+            >
+              {copy.clarityLink}
+            </a>
+            .
+          </p>
+        </section>
+
+        <section aria-labelledby="umami-info">
+          <h2 id="umami-info" class="text-[1.05rem] font-extrabold tracking-[-0.02em] text-paper">
+            Umami
+          </h2>
+          <p class="mt-3 text-[0.98rem] leading-relaxed text-secondary">
+            {copy.umamiBody}
+          </p>
+        </section>
+
+        <section aria-labelledby="opciones">
+          <h2 id="opciones" class="text-[1.05rem] font-extrabold tracking-[-0.02em] text-paper">
+            {copy.optionsHeading}
+          </h2>
+          <p class="mt-3 text-[0.98rem] leading-relaxed text-secondary" set:html={markup(copy.optionsBody)}></p>
+        </section>
+
+        <section aria-labelledby="contacto-privacidad">
+          <h2
+            id="contacto-privacidad"
+            class="text-[1.05rem] font-extrabold tracking-[-0.02em] text-paper"
+          >
+            {copy.contactHeading}
+          </h2>
+          <p class="mt-3 text-[0.98rem] leading-relaxed text-secondary">
+            {copy.contactBody}
+            <a
+              href={`mailto:${t.site.email}`}
+              class="link-underline text-paper transition-colors hover:text-secondary"
+            >
+              {t.site.email}
+            </a>
+          </p>
+        </section>
+      </div>
+
+      <p class="mt-16 border-t border-line pt-6 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-secondary">
+        {copy.lastUpdated} {copy.updated}
+      </p>
+    </div>
+  </main>
+</Layout>

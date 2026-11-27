@@ -1,11 +1,14 @@
 ---
-import { navLinks, site } from '../data/portfolio';
+import { localeOf, localizedPath, translationsFor } from '../i18n';
 import Icon from './Icon.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props {
   contactHref?: string;
 }
 
+const locale = localeOf(Astro.currentLocale);
+const t = translationsFor(locale);
 const { contactHref = '#contacto' } = Astro.props;
 ---
 
@@ -17,15 +20,15 @@ const { contactHref = '#contacto' } = Astro.props;
   <div class="container-editorial">
     <nav
       class="flex h-[72px] items-center justify-between gap-4 sm:h-[84px]"
-      aria-label="Navegación principal"
+      aria-label={t.ui.nav.aria}
     >
-      <a href="/#inicio" class="group flex min-h-11 min-w-0 items-center gap-2.5" aria-label="Dylan Gómez — ir al inicio">
+      <a href={localizedPath(locale, '/#inicio')} class="group flex min-h-11 min-w-0 items-center gap-2.5" aria-label={t.ui.nav.homeAria}>
         <span
           class="nav-avatar hidden size-[30px] shrink-0 overflow-hidden rounded-full border border-line bg-card min-[820px]:block"
           aria-hidden="true"
         >
           <img
-            src={site.avatar}
+            src={t.site.avatar}
             alt=""
             width="120"
             height="120"
@@ -35,23 +38,23 @@ const { contactHref = '#contacto' } = Astro.props;
           />
         </span>
         <span class="truncate text-[0.95rem] font-medium tracking-[-0.02em] text-paper">
-          {site.name}
+          {t.site.name}
         </span>
       </a>
 
-      <div class="meta hidden items-center gap-4 lg:flex">
+      <div class="meta hidden items-center gap-4 xl:flex">
         <span class="inline-flex items-center gap-2 normal-case tracking-[0.08em]">
           <span class="relative flex size-1.5" aria-hidden="true">
             <span class="absolute inline-flex size-full animate-pulse-dot rounded-full bg-paper"></span>
             <span class="relative inline-flex size-1.5 rounded-full bg-paper/90"></span>
           </span>
-          {site.availability}
+          {t.site.availability}
         </span>
         <span class="h-3 w-px bg-line" aria-hidden="true"></span>
         <span class="inline-flex items-center gap-2">
-          Buenos Aires
+          {t.site.location}
           <span class="text-faint" aria-hidden="true">•</span>
-          <time data-clock class="tabular-nums text-paper" aria-label="Hora local en Buenos Aires">
+          <time data-clock class="tabular-nums text-paper" aria-label={t.ui.nav.clockAria}>
             <span data-clock-time>--:--</span>
           </time>
         </span>
@@ -59,20 +62,21 @@ const { contactHref = '#contacto' } = Astro.props;
 
       <div class="flex items-center gap-4 sm:gap-5">
         {
-          navLinks.map((link) => (
+          t.navLinks.map((link) => (
             <a
-              href={link.href}
+              href={localizedPath(locale, link.href)}
               class="link-underline hidden py-2.5 text-sm font-medium text-secondary transition-colors hover:text-paper sm:inline-flex"
             >
               {link.label}
             </a>
           ))
         }
+        <LanguageSwitcher variant="nav" />
         <a
           href={contactHref}
           class="inline-flex min-h-11 items-center gap-2 rounded-full border border-paper bg-paper px-4 py-2 text-xs font-semibold text-ink transition-colors duration-300 hover:bg-transparent hover:text-paper sm:px-5 sm:py-2.5 sm:text-sm"
         >
-          Contacto
+          {t.ui.nav.contact}
           <Icon name="arrow-up-right" size={14} strokeWidth={2} />
         </a>
       </div>

@@ -1,6 +1,9 @@
 ---
-import { hero, site } from '../data/portfolio';
+import { localeOf, localizedPath, translationsFor } from '../i18n';
 import Icon from './Icon.astro';
+
+const locale = localeOf(Astro.currentLocale);
+const t = translationsFor(locale);
 ---
 
 <section id="inicio" class="relative isolate min-h-[100svh] pt-[72px] sm:pt-[84px]">
@@ -11,7 +14,7 @@ import Icon from './Icon.astro';
       <div class="hero-eyebrow-anim flex flex-wrap items-center gap-3">
         <span class="meta inline-flex items-center gap-2">
           <Icon name="obelisco" size={22} strokeWidth={1.1} class="text-secondary" />
-          {site.location}
+          {t.site.location}
         </span>
       </div>
 
@@ -28,15 +31,15 @@ import Icon from './Icon.astro';
         >
           Gómez
         </span>
-        <span class="sr-only">— Desarrollador Full Stack en Buenos Aires</span>
+        <span class="sr-only">{t.ui.hero.srRole}</span>
       </h1>
 
       <p
         class="hero-text-anim mt-5 max-w-xl text-pretty text-lg leading-tight text-paper sm:mt-7 sm:text-xl lg:text-2xl"
         style="--delay: 420ms;"
       >
-        Desarrollador Full Stack.<br />
-        <span class="text-secondary">{site.tagline}</span>
+        {t.ui.hero.role}<br />
+        <span class="text-secondary">{t.site.tagline}</span>
       </p>
     </div>
 
@@ -44,23 +47,23 @@ import Icon from './Icon.astro';
       <div class="section-rule" aria-hidden="true"></div>
 
       <div class="mt-5 grid grid-cols-1 gap-6 sm:mt-6 lg:grid-cols-12 lg:items-start lg:gap-8">
-        <p class="meta lg:col-span-2">{hero.index} / {hero.label}</p>
+        <p class="meta lg:col-span-2">{t.hero.index} / {t.hero.label}</p>
 
         <p class="max-w-xl text-pretty text-base leading-relaxed text-secondary lg:col-span-6">
-          {hero.description}
+          {t.hero.description}
         </p>
 
         <div class="flex flex-col items-start gap-2.5 lg:col-span-4 lg:items-end">
           <a href="#proyectos" class="pill-primary" data-umami-event="proyectos-cta">
-            Ver proyectos
+            {t.ui.hero.viewProjects}
             <Icon name="arrow-down" size={15} strokeWidth={1.8} />
           </a>
           <a
-            href="/servicios/"
+            href={localizedPath(locale, '/servicios/')}
             class="link-underline py-1.5 text-sm text-secondary transition-colors hover:text-paper"
             data-umami-event="servicios-hero"
           >
-            ¿Necesitás un sistema? Ver servicios →
+            {t.ui.hero.needSystem}
           </a>
         </div>
       </div>

@@ -1,4 +1,8 @@
-import { mentions, projects, site } from '../data/portfolio';
+import { site } from '../data/portfolio';
+import { localeOf, localizedPath, translationsFor } from '../i18n';
+import type { Locale } from '../i18n';
+
+type LocaleInput = string | undefined;
 
 export const absoluteUrl = (path: string) => new URL(path, site.website).toString();
 
@@ -6,94 +10,107 @@ export const PERSON_ID = `${site.website}/#person`;
 export const WEBSITE_ID = `${site.website}/#website`;
 export const OG_IMAGE = absoluteUrl('/images/og.jpg');
 
-const KNOWS_ABOUT = [
-  'Desarrollo web',
-  'React',
-  'Next.js',
-  'Astro',
-  'TypeScript',
-  'JavaScript',
-  'Node.js',
-  'React Native',
-  'Expo',
-  'PostgreSQL',
-  'Python',
-  'Inteligencia artificial',
-];
+const languageTag = (value: LocaleInput): string => (localeOf(value) === 'en' ? 'en' : 'es-AR');
 
-const subjectOf = mentions
-  .filter((mention) => mention.kind === 'Prensa')
-  .map((mention) => ({
-    '@type': 'NewsArticle',
-    headline:
-      'Alumnos de la técnica de San Vicente desarrollaron un programa para acelerar la atención en los CAPS',
-    url: mention.href,
-    publisher: { '@type': 'Organization', name: mention.outlet },
-  }));
-
-export const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': PERSON_ID,
-  name: site.fullName,
-  alternateName: site.name,
-  jobTitle: site.role,
-  description:
-    'Desarrollador full stack en Buenos Aires. Aplicaciones web y móviles, software a medida e integración de inteligencia artificial.',
-  url: site.website,
-  image: {
-    '@type': 'ImageObject',
-    url: OG_IMAGE,
-    width: 1200,
-    height: 630,
-  },
-  email: `mailto:${site.email}`,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: site.location,
-    addressCountry: 'AR',
-  },
-  sameAs: [site.github, site.linkedin],
-  knowsAbout: KNOWS_ABOUT,
-  knowsLanguage: ['es'],
-  hasOccupation: {
-    '@type': 'Occupation',
-    name: site.role,
-    occupationLocation: { '@type': 'City', name: site.location },
-    skills: KNOWS_ABOUT.join(', '),
-  },
-  worksFor: { '@type': 'Organization', name: 'DG Systems' },
-  ...(subjectOf.length > 0 ? { subjectOf } : {}),
+const knowsAbout = (locale: LocaleInput) => {
+  const t = translationsFor(locale);
+  return [
+    t.about.tags[0] ?? 'Web development',
+    'React',
+    'Next.js',
+    'Astro',
+    'TypeScript',
+    'JavaScript',
+    'Node.js',
+    'React Native',
+    'Expo',
+    'PostgreSQL',
+    'Python',
+    t.about.tags[3] ?? 'Artificial intelligence',
+  ];
 };
 
-export const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': WEBSITE_ID,
-  url: site.website,
-  name: site.name,
-  description:
-    'Portfolio y servicios de Dylan Gómez, desarrollador full stack en Buenos Aires.',
-  inLanguage: 'es-AR',
-  publisher: { '@id': PERSON_ID },
+const subjectOf = (locale: LocaleInput) => {
+  const t = translationsFor(locale);
+  return t.mentions
+    .filter((mention) => mention.href.includes('eldiariosur'))
+    .map((mention) => ({
+      '@type': 'NewsArticle',
+      headline: t.ui.mentions.headline,
+      url: mention.href,
+      publisher: { '@type': 'Organization', name: mention.outlet },
+    }));
+};
+
+export const personSchema = (locale: LocaleInput = 'es') => {
+  const t = translationsFor(locale);
+  const skills = knowsAbout(locale);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': PERSON_ID,
+    name: t.site.fullName,
+    alternateName: t.site.name,
+    jobTitle: t.site.role,
+    description: t.ui.home.description,
+    url: t.site.website,
+    image: {
+      '@type': 'ImageObject',
+      url: OG_IMAGE,
+      width: 1200,
+      height: 630,
+    },
+    email: `mailto:${t.site.email}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: t.site.location,
+      addressCountry: 'AR',
+    },
+    sameAs: [t.site.github, t.site.linkedin],
+    knowsAbout: skills,
+    knowsLanguage: ['es', 'en'],
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: t.site.role,
+      occupationLocation: { '@type': 'City', name: t.site.location },
+      skills: skills.join(', '),
+    },
+    worksFor: { '@type': 'Organization', name: 'DG Systems' },
+    ...(subjectOf(locale).length > 0 ? { subjectOf: subjectOf(locale) } : {}),
+  };
+};
+
+export const websiteSchema = (locale: LocaleInput = 'es') => {
+  const t = translationsFor(locale);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: t.site.website,
+    name: t.site.name,
+    description: t.ui.home.description,
+    inLanguage: languageTag(locale),
+    publisher: { '@id': PERSON_ID },
+  };
 };
 
 type PageInput = {
   path: string;
   name: string;
   description: string;
+  locale?: LocaleInput;
 };
 
-export const webPageSchema = ({ path, name, description }: PageInput) => ({
+export const webPageSchema = ({ path, name, description, locale = 'es' }: PageInput) => ({
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  '@id': `${absoluteUrl(path)}#webpage`,
-  url: absoluteUrl(path),
+  '@id': `${absoluteUrl(localizedPath(locale, path))}#webpage`,
+  url: absoluteUrl(localizedPath(locale, path)),
   name,
   description,
   isPartOf: { '@id': WEBSITE_ID },
   about: { '@id': PERSON_ID },
-  inLanguage: 'es-AR',
+  inLanguage: languageTag(locale),
   primaryImageOfPage: {
     '@type': 'ImageObject',
     url: OG_IMAGE,
@@ -102,42 +119,48 @@ export const webPageSchema = ({ path, name, description }: PageInput) => ({
   },
 });
 
-export const profilePageSchema = ({ path, name, description }: PageInput) => ({
-  ...webPageSchema({ path, name, description }),
+export const profilePageSchema = (input: PageInput) => ({
+  ...webPageSchema(input),
   '@type': 'ProfilePage',
   mainEntity: { '@id': PERSON_ID },
 });
 
-export const breadcrumbSchema = (items: Array<{ name: string; path: string }>) => ({
+export const breadcrumbSchema = (
+  items: Array<{ name: string; path: string }>,
+  locale: LocaleInput = 'es',
+) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: items.map((item, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: item.name,
-    item: absoluteUrl(item.path),
+    item: absoluteUrl(localizedPath(locale, item.path)),
   })),
 });
 
-export const projectsItemListSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'Proyectos de Dylan Gómez',
-  description: 'Aplicaciones web, móviles y proyectos de inteligencia artificial.',
-  numberOfItems: projects.length,
-  itemListElement: projects.map((project, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    item: {
-      '@type': 'CreativeWork',
-      name: project.title,
-      description: project.description,
-      url: project.demo ?? project.code ?? `${site.website}/#proyectos`,
-      keywords: project.tech.join(', '),
-      author: { '@id': PERSON_ID },
-      inLanguage: 'es-AR',
-    },
-  })),
+export const projectsItemListSchema = (locale: LocaleInput = 'es') => {
+  const t = translationsFor(locale);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${t.ui.projects.title} — ${t.site.name}`,
+    description: t.ui.home.description,
+    numberOfItems: t.projects.length,
+    itemListElement: t.projects.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'CreativeWork',
+        name: project.title,
+        description: project.description,
+        url: project.demo ?? project.code ?? `${t.site.website}/#proyectos`,
+        keywords: project.tech.join(', '),
+        author: { '@id': PERSON_ID },
+        inLanguage: languageTag(locale),
+      },
+    })),
+  };
 };
 
 export const faqSchema = (items: Array<{ question: string; answer: string }>) => ({
@@ -155,34 +178,37 @@ export const faqSchema = (items: Array<{ question: string; answer: string }>) =>
 
 export const servicesSchema = (
   services: Array<{ title: string; description: string }>,
-) => ({
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  '@id': `${absoluteUrl('/servicios/')}#service`,
-  name: 'Dylan Gómez — Desarrollo de software',
-  description:
-    'Desarrollo de aplicaciones web y móviles, software a medida, automatización con IA y sitios rápidos para PyMEs y emprendedores.',
-  url: absoluteUrl('/servicios/'),
-  image: OG_IMAGE,
-  email: `mailto:${site.email}`,
-  founder: { '@id': PERSON_ID },
-  areaServed: [
-    { '@type': 'City', name: site.location },
-    { '@type': 'Country', name: 'Argentina' },
-  ],
-  availableLanguage: ['es'],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Servicios',
-    itemListElement: services.map((service, index) => ({
-      '@type': 'Offer',
-      position: index + 1,
-      itemOffered: {
-        '@type': 'Service',
-        name: service.title,
-        description: service.description,
-        provider: { '@id': PERSON_ID },
-      },
-    })),
-  },
-});
+  locale: LocaleInput = 'es',
+) => {
+  const t = translationsFor(locale);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${absoluteUrl(localizedPath(locale, '/servicios/'))}#service`,
+    name: `${t.site.name} — ${t.site.role}`,
+    description: t.ui.services.description,
+    url: absoluteUrl(localizedPath(locale, '/servicios/')),
+    image: OG_IMAGE,
+    email: `mailto:${t.site.email}`,
+    founder: { '@id': PERSON_ID },
+    areaServed: [
+      { '@type': 'City', name: t.site.location },
+      { '@type': 'Country', name: 'Argentina' },
+    ],
+    availableLanguage: ['es', 'en'] as Locale[],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: t.ui.services.section1Label,
+      itemListElement: services.map((service, index) => ({
+        '@type': 'Offer',
+        position: index + 1,
+        itemOffered: {
+          '@type': 'Service',
+          name: service.title,
+          description: service.description,
+          provider: { '@id': PERSON_ID },
+        },
+      })),
+    },
+  };
+};

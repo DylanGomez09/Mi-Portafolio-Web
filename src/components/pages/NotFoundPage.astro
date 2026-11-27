@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import Icon from '../Icon.astro';
+import { localeOf, localizedPath, translationsFor } from '../../i18n';
+
+const locale = localeOf(Astro.currentLocale);
+const t = translationsFor(locale);
+const copy = t.ui.notFound;
+
+const title = `${copy.title} | ${t.site.name}`;
+const description = copy.description;
+---
+
+<Layout
+  title={title}
+  description={description}
+  noindex
+  showLanguageSwitcher={false}
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: new URL(Astro.url.pathname, t.site.website).toString(),
+    isPartOf: { '@id': `${t.site.website}/#website` },
+    inLanguage: locale === 'en' ? 'en' : 'es-AR',
+  }}
+>
+  <Navbar />
+
+  <main id="contenido" class="relative pt-[72px] sm:pt-[84px]">
+    <div
+      class="container-editorial flex min-h-[calc(100svh-72px)] flex-col justify-center pb-16 pt-12 sm:min-h-[calc(100svh-84px)] sm:pb-20 sm:pt-16"
+    >
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="meta">{copy.eyebrow}</span>
+        <span class="h-px w-8 bg-line" aria-hidden="true"></span>
+        <span class="meta">{copy.outOfScope}</span>
+      </div>
+
+      <h1
+        class="mt-6 max-w-4xl text-balance text-[clamp(2.8rem,9vw,7rem)] font-light leading-[0.92] tracking-[-0.055em] text-title"
+      >
+        {copy.h1} <span class="font-extrabold text-paper">{copy.h1Accent}</span>
+      </h1>
+
+      <p class="mt-6 max-w-xl text-pretty text-[1.05rem] leading-relaxed text-secondary">
+        {copy.body}
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <a href={localizedPath(locale, '/')} class="pill-primary">
+          {copy.homeCta}
+          <Icon name="arrow-right" size={15} strokeWidth={1.8} />
+        </a>
+        <a href={localizedPath(locale, '/servicios/')} class="pill">{copy.servicesCta}</a>
+      </div>
+
+      <p class="mt-14 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-secondary">
+        {t.site.name} · {t.site.location}
+      </p>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

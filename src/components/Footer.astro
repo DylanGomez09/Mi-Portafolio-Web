@@ -1,8 +1,11 @@
 ---
-import { projects, site } from '../data/portfolio';
+import { localeOf, localizedPath, translationsFor } from '../i18n';
 import Icon from './Icon.astro';
 
-const contactHref = site.email ? `mailto:${site.email}` : site.github;
+const locale = localeOf(Astro.currentLocale);
+const t = translationsFor(locale);
+const copy = t.ui.footer;
+const contactHref = t.site.email ? `mailto:${t.site.email}` : t.site.github;
 ---
 
 <footer id="contacto" class="relative overflow-hidden pb-8 pt-16 sm:pt-20 lg:pt-24">
@@ -14,10 +17,10 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
       data-reveal
       style="--reveal-delay: 60ms;"
     >
-      <p class="meta">03 / Contacto</p>
+      <p class="meta">{copy.contactMeta}</p>
       <p class="meta inline-flex items-center gap-2 normal-case tracking-[0.08em]">
         <span class="size-1.5 animate-pulse-dot rounded-full bg-paper" aria-hidden="true"></span>
-        {site.availability}
+        {t.site.availability}
       </p>
     </div>
 
@@ -26,30 +29,30 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
       data-reveal
       style="--reveal-delay: 120ms;"
     >
-      ¿Tenés un proyecto en mente?
+      {copy.headline}
       <a
         href={contactHref}
-        target={site.email ? undefined : '_blank'}
-        rel={site.email ? undefined : 'noopener noreferrer'}
+        target={t.site.email ? undefined : '_blank'}
+        rel={t.site.email ? undefined : 'noopener noreferrer'}
         data-umami-event="email-cta"
         class="link-underline font-extrabold text-paper"
       >
-        Hablemos.
+        {copy.headlineCta}
       </a>
     </h2>
 
     <p class="mt-6 max-w-md text-[1.05rem] leading-relaxed text-secondary" data-reveal style="--reveal-delay: 200ms;">
-      Escribime con tu idea o tu problema. Te respondo con preguntas concretas y próximos pasos.
+      {copy.description}
     </p>
 
     <div class="mt-14 grid grid-cols-2 gap-3 min-[820px]:grid-cols-12">
       <a
-        href="/#proyectos"
+        href={localizedPath(locale, '/#proyectos')}
         class="card-bento group flex min-h-[160px] flex-col justify-between p-5 sm:p-6 min-[820px]:col-span-4"
         data-reveal
       >
         <div class="flex items-center justify-between gap-3">
-          <span class="meta">Trabajo</span>
+          <span class="meta">{copy.work}</span>
           <Icon
             name="arrow-up-right"
             size={15}
@@ -57,15 +60,15 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
           />
         </div>
         <div class="flex items-end justify-between gap-3">
-          <span class="text-[1.45rem] font-extrabold tracking-[-0.035em] text-paper min-[380px]:text-[1.55rem]">Proyectos</span>
+          <span class="text-[1.45rem] font-extrabold tracking-[-0.035em] text-paper min-[380px]:text-[1.55rem]">{copy.projects}</span>
           <span class="font-mono text-[0.75rem] text-secondary">
-            {String(projects.length).padStart(2, '0')}
+            {String(t.projects.length).padStart(2, '0')}
           </span>
         </div>
       </a>
 
       <a
-        href={site.linkedin}
+        href={t.site.linkedin}
         target="_blank"
         rel="noopener noreferrer"
         data-umami-event="linkedin"
@@ -74,7 +77,7 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
         style="--reveal-delay: 50ms;"
       >
         <div class="flex items-center justify-between gap-3">
-          <span class="meta">Red</span>
+          <span class="meta">{copy.network}</span>
           <Icon
             name="linkedin"
             size={15}
@@ -90,7 +93,7 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
       </a>
 
       <a
-        href={site.github}
+        href={t.site.github}
         target="_blank"
         rel="noopener noreferrer"
         data-umami-event="github"
@@ -99,7 +102,7 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
         style="--reveal-delay: 100ms;"
       >
         <div class="flex items-center justify-between gap-3">
-          <span class="meta">Código</span>
+          <span class="meta">{copy.code}</span>
           <Icon
             name="github"
             size={16}
@@ -123,22 +126,22 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
         <div class="flex items-center justify-between gap-3">
           <span class="meta inline-flex items-center gap-2">
             <Icon name="obelisco" size={14} strokeWidth={1.2} class="text-secondary" />
-            {site.location}
+            {t.site.location}
           </span>
           <span class="meta inline-flex items-center gap-2 normal-case tracking-[0.08em]">
             <span class="size-1.5 animate-pulse-dot rounded-full bg-paper" aria-hidden="true"></span>
-            Hora local
+            {copy.localTime}
           </span>
         </div>
         <div class="flex flex-wrap items-end justify-between gap-4">
           <time
             class="font-mono text-[clamp(2.6rem,7vw,5.5rem)] font-medium leading-none tracking-[-0.06em] text-paper tabular-nums"
-            aria-label="Hora local en Buenos Aires"
+            aria-label={t.ui.nav.clockAria}
           >
             <span data-clock-time>--:--</span>
           </time>
           <span class="pb-1 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-secondary">
-            GMT−3 · Argentina
+            {copy.gmt}
           </span>
         </div>
       </div>
@@ -157,39 +160,41 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
         </p>
       </div>
     </div>
+  </div>
 
-    <div
-      class="relative z-10 mt-20 flex flex-col gap-4 border-t border-line bg-ink py-6 sm:flex-row sm:items-center sm:justify-between"
-      data-reveal
-      style="--reveal-delay: 80ms;"
-    >
+  <div
+    class="relative z-10 mt-[calc(clamp(2.5rem,12vw,10rem)+2rem)] border-t border-line bg-ink py-6"
+    data-reveal
+    style="--reveal-delay: 80ms;"
+  >
+    <div class="container-editorial flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex flex-col gap-1.5">
-        <p class="meta">© <span data-year>2026</span> Dylan Gómez</p>
+        <p class="meta">© <span data-year>2026</span> {t.site.name}</p>
       </div>
 
       <div class="flex flex-wrap items-center gap-5">
         <a
-          href="/#proyectos"
+          href={localizedPath(locale, '/#proyectos')}
           data-umami-event="proyectos-footer"
           class="link-underline py-2 text-[0.8rem] text-secondary transition-colors hover:text-paper"
         >
-          Proyectos
+          {copy.projects}
         </a>
         <a
-          href="/servicios/"
+          href={localizedPath(locale, '/servicios/')}
           class="link-underline py-2 text-[0.8rem] text-secondary transition-colors hover:text-paper"
         >
-          Servicios
+          {copy.services}
         </a>
         <a
-          href={`mailto:${site.email}`}
+          href={`mailto:${t.site.email}`}
           data-umami-event="email"
           class="link-underline py-2 text-[0.8rem] text-secondary transition-colors hover:text-paper"
         >
-          Contacto
+          {copy.contact}
         </a>
         <a
-          href={site.github}
+          href={t.site.github}
           target="_blank"
           rel="noopener noreferrer"
           data-umami-event="github"
@@ -198,7 +203,7 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
           GitHub
         </a>
         <a
-          href={site.linkedin}
+          href={t.site.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           data-umami-event="linkedin"
@@ -207,24 +212,24 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
           LinkedIn
         </a>
         <a
-          href="/privacidad/"
+          href={localizedPath(locale, '/privacidad/')}
           class="link-underline py-2 text-[0.8rem] text-secondary transition-colors hover:text-paper"
         >
-          Privacidad
+          {copy.privacy}
         </a>
         <a
-          href={site.website}
+          href={t.site.website}
           target="_blank"
           rel="noopener noreferrer"
           class="link-underline py-2 text-[0.8rem] text-secondary transition-colors hover:text-paper"
         >
-          {site.domain}
+          {t.site.domain}
         </a>
         <a
-          href="/#inicio"
+          href={localizedPath(locale, '/#inicio')}
           class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-2.5 text-[0.75rem] font-medium text-secondary transition-colors hover:border-paper/40 hover:text-paper"
         >
-          Volver arriba
+          {copy.backToTop}
           <Icon name="arrow-up" size={11} strokeWidth={1.8} />
         </a>
       </div>

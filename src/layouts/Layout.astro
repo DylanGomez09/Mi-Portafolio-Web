@@ -7,7 +7,8 @@ import '@fontsource/inter-tight/latin-800.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '../styles/global.css';
-import { site } from '../data/portfolio';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { localeOf, switchLocalePath, translationsFor } from '../i18n';
 
 interface Props {
   title?: string;
@@ -16,20 +17,29 @@ interface Props {
   imageAlt?: string;
   noindex?: boolean;
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  showLanguageSwitcher?: boolean;
 }
 
+const locale = localeOf(Astro.currentLocale);
+const t = translationsFor(locale);
+const site = t.site;
+
 const {
-  title = `${site.name} — ${site.role} en Buenos Aires`,
-  description =
-    'Portfolio de Dylan Gómez, desarrollador Full Stack en Buenos Aires. Aplicaciones web y móviles, software a medida e IA para PyMEs y emprendedores.',
+  title = t.ui.home.title,
+  description = t.ui.home.description,
   image = '/images/og.jpg',
-  imageAlt = 'Dylan Gómez, desarrollador full stack en Buenos Aires',
+  imageAlt = t.ui.about.photoAlt,
   noindex = false,
   schema,
+  showLanguageSwitcher = true,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? site.website;
 const canonical = new URL(Astro.url.pathname, siteUrl);
+const otherLocaleUrl = new URL(switchLocalePath(locale, Astro.url.pathname), siteUrl).toString();
+const spanishUrl = locale === 'es' ? canonical.toString() : otherLocaleUrl;
+const englishUrl = locale === 'en' ? canonical.toString() : otherLocaleUrl;
+const ogLocale = locale === 'en' ? 'en_US' : 'es_AR';
 const ogImage = new URL(image, siteUrl);
 const clarityId = (import.meta.env.PUBLIC_CLARITY_PROJECT_ID || 'z4geikxqh2').trim();
 const umamiId = (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID || 'ab2fb03f-f691-442e-aee6-22185f2c4f18').trim();
@@ -38,7 +48,7 @@ const bingVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION || '').t
 ---
 
 <!doctype html>
-<html lang="es-AR" class="scroll-smooth">
+<html lang={locale === 'en' ? 'en' : 'es-AR'} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -62,8 +72,9 @@ const bingVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION || '').t
       }
     />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="es-ar" href={canonical} />
-    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <link rel="alternate" hreflang="es-ar" href={spanishUrl} />
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="x-default" href={spanishUrl} />
     <link rel="me" href={site.github} />
     <link rel="me" href={site.linkedin} />
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
@@ -73,11 +84,17 @@ const bingVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION || '').t
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="manifest" href={locale === 'en' ? '/site-en.webmanifest' : '/site.webmanifest'} />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="llms.txt"
+      href={locale === 'en' ? '/llms-en.txt' : '/llms.txt'}
+    />
     <meta name="application-name" content={site.name} />
     <meta name="apple-mobile-web-app-title" content={site.name} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale" content={ogLocale} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -133,13 +150,15 @@ const bingVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION || '').t
     }
   </head>
 
-  <body class="relative min-h-screen bg-ink">
+  <body class="relative min-h-screen bg-ink" data-locale={locale}>
     <a
       href="#contenido"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-paper focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-ink"
     >
-      Saltar al contenido
+      {t.ui.skip}
     </a>
+
+    {showLanguageSwitcher && <LanguageSwitcher variant="corner" />}
 
     <div class="ambient" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
@@ -178,12 +197,15 @@ const bingVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION || '').t
       const clockTargets = document.querySelectorAll<HTMLElement>('[data-clock]');
       if (clockTargets.length) {
         const timeZone = 'America/Argentina/Buenos_Aires';
-        const timeFormatter = new Intl.DateTimeFormat('es-AR', {
-          hour: '2-digit',
-          minute: '2-digit',
-          hourCycle: 'h23',
-          timeZone,
-        });
+        const timeFormatter = new Intl.DateTimeFormat(
+          document.body.dataset.locale === 'en' ? 'en-US' : 'es-AR',
+          {
+            hour: '2-digit',
+            minute: '2-digit',
+            hourCycle: 'h23',
+            timeZone,
+          },
+        );
 
         const tick = () => {
           const time = timeFormatter.format(new Date());

@@ -1,37 +1,5 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import Projects from '../components/Projects.astro';
-import Footer from '../components/Footer.astro';
-import {
-  personSchema,
-  profilePageSchema,
-  projectsItemListSchema,
-  websiteSchema,
-} from '../lib/seo';
-
-const title = 'Dylan Gómez — Desarrollador Full Stack en Buenos Aires';
-const description =
-  'Portfolio de Dylan Gómez, desarrollador Full Stack en Buenos Aires. Construyo software para ordenar la operación de un negocio: web, móvil y backend.';
-
-const schema = [
-  personSchema,
-  websiteSchema,
-  profilePageSchema({ path: '/', name: title, description }),
-  projectsItemListSchema,
-];
+import HomePage from '../components/pages/HomePage.astro';
 ---
 
-<Layout title={title} description={description} schema={schema}>
-  <Navbar />
-
-  <main id="contenido">
-    <Hero />
-    <About />
-    <Projects />
-  </main>
-
-  <Footer />
-</Layout>
+<HomePage />

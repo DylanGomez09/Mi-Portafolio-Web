@@ -11,11 +11,22 @@ const priorities = {
   [`${SITE}/servicios/`]: 0.9,
   [`${SITE}/link/`]: 0.5,
   [`${SITE}/privacidad/`]: 0.3,
+  [`${SITE}/en/`]: 0.8,
+  [`${SITE}/en/services/`]: 0.8,
+  [`${SITE}/en/link/`]: 0.4,
+  [`${SITE}/en/privacy/`]: 0.3,
 };
 
 // https://astro.build/config
 export default defineConfig({
   site: SITE,
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   integrations: [
     tailwind({ applyBaseStyles: false }),
     sitemap({

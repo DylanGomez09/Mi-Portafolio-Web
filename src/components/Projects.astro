@@ -1,18 +1,25 @@
 ---
-import { projectFilters, projects } from '../data/portfolio';
+import { localeOf, translationsFor } from '../i18n';
 import Icon from './Icon.astro';
 import Mentions from './Mentions.astro';
 import SectionHeading from './SectionHeading.astro';
 
-const countFor = (filter: (typeof projectFilters)[number]) =>
+const t = translationsFor(localeOf(Astro.currentLocale));
+const copy = t.ui.projects;
+const filterLabels = copy.filterLabels as Record<string, string>;
+
+const countFor = (filter: string) =>
   filter === 'Todos'
-    ? projects.length
-    : projects.filter((project) => project.categories.includes(filter)).length;
+    ? t.projects.length
+    : t.projects.filter((project) => project.categories.includes(filter as never)).length;
+
+const fill = (template: string, values: Record<string, string>) =>
+  template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '');
 ---
 
 <section id="proyectos" class="pb-20 pt-16 sm:pb-24 sm:pt-20 lg:pb-32 lg:pt-24">
   <div class="container-editorial">
-    <SectionHeading number="02" title="Proyectos" label="Trabajo seleccionado" />
+    <SectionHeading number="02" title={copy.title} label={copy.label} />
 
     <div
       class="mb-7 flex flex-col gap-4 sm:mb-9 sm:flex-row sm:items-center sm:justify-between"
@@ -22,10 +29,10 @@ const countFor = (filter: (typeof projectFilters)[number]) =>
       <div
         class="filter-scroll hide-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 py-1"
         role="group"
-        aria-label="Filtrar proyectos por categoría"
+        aria-label={copy.filterAria}
       >
         {
-          projectFilters.map((filter) => (
+          t.projectFilters.map((filter) => (
             <button
               type="button"
               data-filter={filter}
@@ -33,7 +40,7 @@ const countFor = (filter: (typeof projectFilters)[number]) =>
               aria-pressed={filter === 'Todos' ? 'true' : 'false'}
               class="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-paper/20 px-4 py-2 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-secondary transition-colors duration-300 hover:border-paper/60 hover:text-paper data-[active=true]:border-paper data-[active=true]:bg-paper data-[active=true]:text-ink"
             >
-              {filter}
+              {filterLabels[filter] ?? filter}
               <span class="tabular-nums opacity-70">{String(countFor(filter)).padStart(2, '0')}</span>
             </button>
           ))
@@ -41,16 +48,16 @@ const countFor = (filter: (typeof projectFilters)[number]) =>
       </div>
 
       <p class="meta" aria-live="polite">
-        <span data-project-count class="text-paper">{String(projects.length).padStart(2, '0')}</span>
-        proyectos
+        <span data-project-count class="text-paper">{String(t.projects.length).padStart(2, '0')}</span>
+        {copy.countLabel}
       </p>
     </div>
 
     <div id="projects-list" class="border-t border-line">
       {
-        projects.map((project, index) => (
+        t.projects.map((project, index) => (
           <article
-            class="project-row group border-b border-line py-8 sm:py-10"
+            class="project-row border-b border-line py-8 sm:py-10"
             data-project-card
             data-categories={project.categories.join(' ')}
             data-reveal
@@ -61,14 +68,14 @@ const countFor = (filter: (typeof projectFilters)[number]) =>
                 <span class="tabular-nums text-secondary">{String(index + 1).padStart(2, '0')}</span>
                 <span class="h-px w-6 bg-line" aria-hidden="true" />
                 {project.client && (
-                  <span class="size-1.5 shrink-0 rounded-full bg-paper" aria-label="Proyecto de cliente" />
+                  <span class="size-1.5 shrink-0 rounded-full bg-paper" aria-label={copy.clientAria} />
                 )}
                 <span>{project.kind}</span>
               </p>
 
               {project.featured && (
                 <span class="rounded-full border border-paper/30 px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-paper">
-                  Destacado
+                  {copy.featured}
                 </span>
               )}
             </div>
@@ -86,7 +93,7 @@ const countFor = (filter: (typeof projectFilters)[number]) =>
                 </p>
 
                 {project.tech.length > 0 && (
-                  <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
+                  <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={copy.stackAria}>
                     {project.tech.map((tech) => (
                       <li class="rounded-full border border-edge bg-card px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.07em] text-secondary">
                         {tech}
@@ -102,12 +109,12 @@ const countFor = (filter: (typeof projectFilters)[number]) =>
                         href={project.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Ver ${project.title} (se abre en otra pestaña)`}
+                        aria-label={fill(copy.viewAria, { title: project.title, newTab: copy.openNewTab })}
                         data-umami-event="proyecto-demo"
                         data-umami-event-proyecto={project.title}
                         class="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-paper transition-colors hover:text-secondary"
                       >
-                        Ver
+                        {copy.view}
                         <Icon name="arrow-up-right" size={13} strokeWidth={2} />
                       </a>
                     )}
@@ -116,12 +123,12 @@ const countFor = (filter: (typeof projectFilters)[number]) =>
                         href={project.code}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Ver el código de ${project.title} en GitHub (se abre en otra pestaña)`}
+                        aria-label={fill(copy.codeAria, { title: project.title, newTab: copy.openNewTab })}
                         data-umami-event="proyecto-repo"
                         data-umami-event-proyecto={project.title}
                         class="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-paper transition-colors hover:text-secondary"
                       >
-                        Código
+                        {copy.code}
                         <Icon name="github" size={13} strokeWidth={2} />
                       </a>
                     )}
@@ -129,20 +136,6 @@ const countFor = (filter: (typeof projectFilters)[number]) =>
                 )}
               </div>
             </div>
-
-            {project.image && (
-              <div class="mt-5 overflow-hidden border border-paper/20 bg-card p-1">
-                <img
-                  src={project.image.src}
-                  alt={project.image.alt}
-                  width={project.image.width}
-                  height={project.image.height}
-                  loading="lazy"
-                  decoding="async"
-                  class="block h-auto w-full"
-                />
-              </div>
-            )}
           </article>
         ))
       }

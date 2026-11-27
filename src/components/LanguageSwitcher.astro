@@ -1,0 +1,44 @@
+---
+import { localeOf, switchLocalePath, translationsFor } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: 'nav' | 'corner';
+}
+
+const { variant = 'nav' } = Astro.props;
+const locale = localeOf(Astro.currentLocale);
+const t = translationsFor(locale);
+const target = locale === 'es' ? 'en' : 'es';
+const href = switchLocalePath(locale, Astro.url.pathname);
+const label = target === 'en' ? 'EN' : 'ES';
+// Las claves de switchAria describen el idioma actual, no el destino.
+const ariaLabel = t.ui.nav.switchAria[locale];
+
+const navClasses =
+  'inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-paper/25 px-3 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-secondary transition-colors duration-300 hover:border-paper/60 hover:text-paper';
+const cornerClasses =
+  'fixed right-5 top-4 z-[100] inline-flex min-h-10 items-center gap-2 rounded-full border border-paper/25 bg-ink/85 px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-paper shadow-lg backdrop-blur transition-colors duration-300 hover:border-paper/60 hover:bg-ink sm:right-8 lg:right-12';
+---
+
+<a
+  href={href}
+  hreflang={target === 'en' ? 'en' : 'es'}
+  aria-label={ariaLabel}
+  title={ariaLabel}
+  data-language-switch
+  class={variant === 'nav' ? navClasses : cornerClasses}
+>
+  <Icon name="globe" size={14} strokeWidth={1.6} />
+  {label}
+</a>
+
+<script>
+  // Conserva el ancla al cambiar de idioma (por ejemplo /#proyectos).
+  document.querySelectorAll<HTMLAnchorElement>('[data-language-switch]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const hash = window.location.hash;
+      if (hash) link.href = `${link.pathname}${link.search}${hash}`;
+    });
+  });
+</script>

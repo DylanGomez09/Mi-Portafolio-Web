@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Hero from '../Hero.astro';
+import About from '../About.astro';
+import Projects from '../Projects.astro';
+import Footer from '../Footer.astro';
+import { localeOf, translationsFor } from '../../i18n';
+import {
+  personSchema,
+  profilePageSchema,
+  projectsItemListSchema,
+  websiteSchema,
+} from '../../lib/seo';
+
+const locale = localeOf(Astro.currentLocale);
+const t = translationsFor(locale);
+const title = t.ui.home.title;
+const description = t.ui.home.description;
+
+const schema = [
+  personSchema(locale),
+  websiteSchema(locale),
+  profilePageSchema({ path: '/', name: title, description, locale }),
+  projectsItemListSchema(locale),
+];
+---
+
+<Layout title={title} description={description} schema={schema} showLanguageSwitcher={false}>
+  <Navbar />
+
+  <main id="contenido">
+    <Hero />
+    <About />
+    <Projects />
+  </main>
+
+  <Footer />
+</Layout>

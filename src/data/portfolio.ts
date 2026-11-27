@@ -108,12 +108,6 @@ export type Project = {
   tech: string[];
   demo?: string;
   code?: string;
-  image?: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
 };
 
 export const projectFilters: Array<"Todos" | Category> = [
@@ -135,12 +129,6 @@ export const projects: Project[] = [
       "SaaS para gimnasios: CRM de clientes, cobranza y rutinas, más app móvil con QR y renovación self-service.",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Expo"],
     demo: "https://www.barrafit.online/",
-    image: {
-      src: "/images/projects/barra.webp",
-      alt: "Vista pública del sitio de BARRA, software para gimnasios",
-      width: 1125,
-      height: 750,
-    },
   },
   {
     slug: "travio-ai",
@@ -150,12 +138,6 @@ export const projects: Project[] = [
     description: "Itinerarios de viaje generados con Gemini, según presupuesto e intereses.",
     tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Gemini API"],
     demo: "https://travio-ai-app.vercel.app/es",
-    image: {
-      src: "/images/projects/travio.webp",
-      alt: "Portada de Travio AI, generador de itinerarios de viaje",
-      width: 1125,
-      height: 750,
-    },
   },
   {
     slug: "yf-portfolio",
@@ -165,12 +147,6 @@ export const projects: Project[] = [
     description: "Sitio personal para una fotógrafa profesional.",
     tech: ["Astro", "Tailwind CSS"],
     demo: "https://yfuentealba.vercel.app/",
-    image: {
-      src: "/images/projects/yf.webp",
-      alt: "Portafolio fotográfico de Yésica Fuentealba",
-      width: 1125,
-      height: 750,
-    },
   },
   {
     slug: "almacen-preciso",

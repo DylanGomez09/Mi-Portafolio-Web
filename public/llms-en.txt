@@ -1,0 +1,31 @@
+# Dylan Gómez — Full Stack Developer in Buenos Aires
+
+> Dylan Ezequiel Gómez is a full stack developer in Buenos Aires, Argentina. He designs and builds web and mobile applications, custom software, AI automations and fast websites for small businesses, professionals and founders. He works remotely with clients in Argentina and abroad.
+
+## Main pages
+
+- [Home](https://www.dylangomez.online/en/): portfolio, profile, stack, projects, mentions and process.
+- [Services](https://www.dylangomez.online/en/services/): custom web apps, mobile apps, AI automation, websites and landing pages, evolution and support.
+- [Links](https://www.dylangomez.online/en/link/): digital card with LinkedIn, GitHub, email and portfolio.
+- [Privacy](https://www.dylangomez.online/en/privacy/): what data is measured with Microsoft Clarity and Umami.
+
+## Services
+
+- Custom web applications with React, Next.js, Astro, Node.js and PostgreSQL.
+- iOS and Android apps with React Native and Expo.
+- AI automation and integration (Gemini, Claude) for concrete tasks.
+- Websites and landing pages with technical SEO, Core Web Vitals and analytics.
+- Evolution, support and maintenance of systems already in production.
+
+## Contact
+
+- Email: gomezdylan354@gmail.com
+- GitHub: https://github.com/DylanGomez09
+- LinkedIn: https://www.linkedin.com/in/dylangomez09/
+- Location: Buenos Aires, Argentina (remote work)
+
+## Notes
+
+- Site languages: Spanish (es-AR) at `/`, English at `/en/`.
+- The site does not publish a CV or phone contact details.
+- Analytics: Microsoft Clarity (heatmaps, production domain only) and Umami Cloud (cookieless statistics).
