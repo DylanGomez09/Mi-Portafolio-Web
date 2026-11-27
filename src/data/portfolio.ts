@@ -4,7 +4,7 @@ export const site = {
   firstName: "Dylan",
   lastName: "Gómez",
   role: "Desarrollador Full Stack",
-  tagline: "Creo experiencias web únicas.",
+  tagline: "Convierto procesos en sistemas.",
   location: "Buenos Aires",
   timezone: "America/Argentina/Buenos_Aires",
   domain: "dylangomez.online",
@@ -16,33 +16,26 @@ export const site = {
   photo: "/images/about-1200.webp",
   photoSrcset: "/images/about-600.webp 600w, /images/about-1200.webp 1200w",
   photoSizes: "(min-width: 820px) 40vw, 100vw",
-  heroPhoto: "/images/hero-1200.webp",
-  heroPhotoSrcset:
-    "/images/hero-800.webp 800w, /images/hero-1200.webp 1200w, /images/hero-2000.webp 2000w",
-  heroPhotoSizes:
-    "(min-width: 820px) and (orientation: landscape) 40vw, (min-width: 820px) 72vw, 100vw",
   avatar: "/images/avatar.jpg",
 } as const;
 
 export const navLinks = [
-  { label: "Servicios", href: "/servicios/" },
   { label: "Proyectos", href: "/#proyectos" },
+  { label: "Servicios", href: "/servicios/" },
 ] as const;
 
 export const hero = {
   index: "00",
   label: "Inicio",
   description:
-    "Técnico en informática y desarrollador de software. Hago aplicaciones web y móviles, y llevo DG Systems, software a medida para PyMEs y negocios locales.",
+    "Construyo web, móvil y backend para ordenar la operación de un negocio. Acordamos alcance y costo antes de escribir código.",
 };
 
 export const about = {
   paragraphs: [
-    "Soy Dylan Gómez, Desarrollador Full Stack.",
-    "Creo productos digitales modernos, funcionales y escalables, sobre todo aplicaciones web y móviles. Trabajo con React, TypeScript y Node.js, combinando frontend y backend.",
-    "Me interesa convertir problemas e ideas en soluciones concretas, y sumar Inteligencia Artificial cuando de verdad aporta valor al producto.",
-    "Ese enfoque me llevó a desarrollar software con impacto real, reconocido en espacios educativos como la Feria de Ciencias y Tecnología 2025.",
-    "Hoy busco seguir creciendo profesionalmente a través de proyectos, colaboraciones y oportunidades dentro del desarrollo de software.",
+    "Soy Dylan Gómez. Construyo software para ordenar la operación de un negocio, sobre todo en web y móvil.",
+    "Trabajo con React, TypeScript y Node.js. Defino el alcance con quien me contrata y entrego por etapas, con algo usable en cada iteración.",
+    "Cuando la IA aporta valor, la integro con validación y control humano. Lo que construyo se documenta y se sostiene.",
   ],
   tags: [
     "Desarrollo web",
@@ -115,6 +108,12 @@ export type Project = {
   tech: string[];
   demo?: string;
   code?: string;
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 };
 
 export const projectFilters: Array<"Todos" | Category> = [
@@ -133,19 +132,30 @@ export const projects: Project[] = [
     kind: "SaaS",
     featured: true,
     description:
-      "SaaS multi-gimnasio con CRM de escritorio para gestionar clientes, cobranza, rutinas y asistencia, y una app móvil para socios con rutinas, sellos por QR y renovación del plan self-service.",
+      "SaaS para gimnasios: CRM de clientes, cobranza y rutinas, más app móvil con QR y renovación self-service.",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Expo"],
     demo: "https://www.barrafit.online/",
+    image: {
+      src: "/images/projects/barra.webp",
+      alt: "Vista pública del sitio de BARRA, software para gimnasios",
+      width: 1125,
+      height: 750,
+    },
   },
   {
     slug: "travio-ai",
     title: "TRAVIO AI",
     categories: ["Web", "IA"],
     kind: "App web · IA",
-    description:
-      "App full-stack que usa Gemini API para generar itinerarios de viaje personalizados según presupuesto e intereses.",
+    description: "Itinerarios de viaje generados con Gemini, según presupuesto e intereses.",
     tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Gemini API"],
     demo: "https://travio-ai-app.vercel.app/es",
+    image: {
+      src: "/images/projects/travio.webp",
+      alt: "Portada de Travio AI, generador de itinerarios de viaje",
+      width: 1125,
+      height: 750,
+    },
   },
   {
     slug: "yf-portfolio",
@@ -155,6 +165,12 @@ export const projects: Project[] = [
     description: "Sitio personal para una fotógrafa profesional.",
     tech: ["Astro", "Tailwind CSS"],
     demo: "https://yfuentealba.vercel.app/",
+    image: {
+      src: "/images/projects/yf.webp",
+      alt: "Portafolio fotográfico de Yésica Fuentealba",
+      width: 1125,
+      height: 750,
+    },
   },
   {
     slug: "almacen-preciso",
@@ -162,7 +178,7 @@ export const projects: Project[] = [
     categories: ["Móvil"],
     kind: "App móvil",
     description:
-      "Gestión de inventario con reporte de faltantes en tiempo real, flujo de aprobación para el dueño, código de unión para el equipo, notificaciones push y roles Dueño/Empleado.",
+      "Inventario con alertas de faltantes, aprobación del dueño, roles por equipo y notificaciones push.",
     tech: ["React Native", "TypeScript", "Node.js", "Express", "Expo", "JWT"],
     code: "https://github.com/DylanGomez09/AlmacenPreciso",
   },
@@ -172,7 +188,7 @@ export const projects: Project[] = [
     categories: ["IA", "Web"],
     kind: "Proyecto escolar · IA",
     description:
-      "Sistema para automatizar la atención y los turnos en centros de salud (CAPS) con IA. Incluye app y blog. Destacado por El Diario Sur.",
+      "Automatización de turnos en centros de salud con IA, app y blog. Destacado por El Diario Sur.",
     tech: ["Python", "MySQL", "IA", "Astro", "Tailwind CSS"],
     code: "https://github.com/DylanGomez09/SIATEC-App",
   },
@@ -189,15 +205,14 @@ export const mentions: Mention[] = [
   {
     outlet: "El Diario Sur",
     kind: "Prensa",
-    description:
-      "Destacó SIA-TEC por su impacto en la comunidad y la optimización de tiempos en guardias médicas.",
+    description: "Destacó SIA-TEC por optimizar la atención en guardias médicas.",
     href: "https://www.eldiariosur.com/san-vicente/2026/4/29/alumnos-de-la-tecnica-de-san-vicente-desarrollaron-un-programa-para-acelerar-la-atencion-en-los-caps-79546.html",
   },
   {
     outlet: "CoreByte",
     kind: "Colaboración",
     description:
-      "Arquitectura frontend de una app escolar junto a un profesor: administración docente e inscripción de alumnos.",
+      "Arquitectura frontend de una app escolar: administración docente e inscripción de alumnos.",
     href: "https://www.corebyte.com.ar/#colaboradores",
   },
 ];

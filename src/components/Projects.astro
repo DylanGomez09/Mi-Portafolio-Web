@@ -1,6 +1,7 @@
 ---
 import { projectFilters, projects } from '../data/portfolio';
 import Icon from './Icon.astro';
+import Mentions from './Mentions.astro';
 import SectionHeading from './SectionHeading.astro';
 
 const countFor = (filter: (typeof projectFilters)[number]) =>
@@ -11,7 +12,7 @@ const countFor = (filter: (typeof projectFilters)[number]) =>
 
 <section id="proyectos" class="pb-20 pt-16 sm:pb-24 sm:pt-20 lg:pb-32 lg:pt-24">
   <div class="container-editorial">
-    <SectionHeading number="03" title="Proyectos" label="Trabajo seleccionado" />
+    <SectionHeading number="02" title="Proyectos" label="Trabajo seleccionado" />
 
     <div
       class="mb-7 flex flex-col gap-4 sm:mb-9 sm:flex-row sm:items-center sm:justify-between"
@@ -128,10 +129,26 @@ const countFor = (filter: (typeof projectFilters)[number]) =>
                 )}
               </div>
             </div>
+
+            {project.image && (
+              <div class="mt-5 overflow-hidden border border-paper/20 bg-card p-1">
+                <img
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={project.image.width}
+                  height={project.image.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="block h-auto w-full"
+                />
+              </div>
+            )}
           </article>
         ))
       }
     </div>
+
+    <Mentions />
   </div>
 </section>
 

@@ -1,12 +1,13 @@
 ---
 interface Props {
+  id?: string;
   number?: string;
   title: string;
   label: string;
   description?: string;
 }
 
-const { number, title, label, description } = Astro.props;
+const { id, number, title, label, description } = Astro.props;
 ---
 
 <div class="section-rule" aria-hidden="true" data-reveal-rule></div>
@@ -18,8 +19,8 @@ const { number, title, label, description } = Astro.props;
 >
   <p class="meta mb-5">{label}</p>
 
-  <h2 class="section-title">
-    {title}{number && <sup>{number}</sup>}
+  <h2 id={id} class="section-title">
+    {title}{number && <sup aria-hidden="true">{number}</sup>}
   </h2>
   {
     description && (

@@ -34,8 +34,8 @@ const schema = [
 const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Consulta por un proyecto')}`;
 ---
 
-<Layout title={title} description={description} preloadHero={false} schema={schema}>
-  <Navbar />
+<Layout title={title} description={description} schema={schema}>
+  <Navbar contactHref="#contacto-servicios" />
 
   <main id="contenido">
     <section id="inicio" class="relative pt-[72px] sm:pt-[84px]">
@@ -76,12 +76,18 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Consulta por 
         </div>
 
         <p
-          class="meta mt-7 inline-flex items-center gap-2 normal-case tracking-[0.08em]"
+          class="mt-8 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-sm text-secondary"
           data-reveal
-          style="--reveal-delay: 240ms;"
+          style="--reveal-delay: 260ms;"
         >
-          <span class="size-1.5 animate-pulse-dot rounded-full bg-paper" aria-hidden="true"></span>
-          {site.availability}
+          ¿Buscás sumarte a un equipo?
+          <a
+            href="/#proyectos"
+            class="link-underline text-paper"
+            data-umami-event="portfolio-from-servicios"
+          >
+            Mirá mi portfolio →
+          </a>
         </p>
       </div>
     </section>
@@ -89,6 +95,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Consulta por 
     <section class="pb-20 sm:pb-24" aria-labelledby="servicios">
       <div class="container-editorial">
         <SectionHeading
+          id="servicios"
           number="01"
           title="Qué hago"
           label="Servicios"
@@ -157,7 +164,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Consulta por 
 
     <section class="pb-20 sm:pb-24" aria-labelledby="para-quien">
       <div class="container-editorial">
-        <SectionHeading number="02" title="Para quién trabajo" label="Perfiles" />
+        <SectionHeading id="para-quien" number="02" title="Para quién trabajo" label="Perfiles" />
 
         <ul class="border-t border-line">
           {
@@ -183,6 +190,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Consulta por 
     <section class="pb-20 sm:pb-24" aria-labelledby="como-trabajo">
       <div class="container-editorial">
         <SectionHeading
+          id="como-trabajo"
           number="03"
           title="Cómo trabajo"
           label="Proceso"
@@ -219,6 +227,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Consulta por 
     <section class="pb-20 sm:pb-24" aria-labelledby="preguntas">
       <div class="container-editorial">
         <SectionHeading
+          id="preguntas"
           number="04"
           title="Preguntas frecuentes"
           label="Antes de empezar"

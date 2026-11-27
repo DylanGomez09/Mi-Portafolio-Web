@@ -17,7 +17,8 @@ interface Props {
     | 'sparkle'
     | 'check'
     | 'plus'
-    | 'pin';
+    | 'pin'
+    | 'obelisco';
   size?: number | string;
   class?: string;
   strokeWidth?: number;
@@ -56,4 +57,5 @@ const { name, size = 18, class: className = '', strokeWidth = 1.6 } = Astro.prop
   {name === 'check' && <path d="M20 6 9 17l-5-5" />}
   {name === 'plus' && <><path d="M12 5v14" /><path d="M5 12h14" /></>}
   {name === 'pin' && <><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></>}
+  {name === 'obelisco' && <><path d="M9.5 21h5" /><path d="M10.5 21V8l1.5-5 1.5 5v13" /><path d="M10.5 8h3" /></>}
 </svg>

@@ -1,12 +1,13 @@
 ---
 import { about, site } from '../data/portfolio';
 import SectionHeading from './SectionHeading.astro';
+import Skills from './Skills.astro';
 import Icon from './Icon.astro';
 ---
 
 <section id="sobre-mi" class="pb-20 pt-16 sm:pb-24 sm:pt-20 lg:pb-32 lg:pt-24">
   <div class="container-editorial">
-    <SectionHeading number="01" title="Sobre mí" label="Perfil" />
+    <SectionHeading number="01" title="Perfil" label="Quién soy" />
 
     <div class="grid grid-cols-1 gap-10 min-[820px]:grid-cols-12 min-[820px]:gap-12">
       <div class="min-[820px]:col-span-7 lg:col-span-7">
@@ -73,5 +74,7 @@ import Icon from './Icon.astro';
         </div>
       </aside>
     </div>
+
+    <Skills />
   </div>
 </section>

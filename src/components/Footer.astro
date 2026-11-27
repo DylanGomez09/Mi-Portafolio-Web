@@ -14,7 +14,7 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
       data-reveal
       style="--reveal-delay: 60ms;"
     >
-      <p class="meta">06 / Contacto</p>
+      <p class="meta">03 / Contacto</p>
       <p class="meta inline-flex items-center gap-2 normal-case tracking-[0.08em]">
         <span class="size-1.5 animate-pulse-dot rounded-full bg-paper" aria-hidden="true"></span>
         {site.availability}
@@ -39,8 +39,7 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
     </h2>
 
     <p class="mt-6 max-w-md text-[1.05rem] leading-relaxed text-secondary" data-reveal style="--reveal-delay: 200ms;">
-      Contame qué tenés en mente y te respondo a la brevedad. Estoy abierto a proyectos,
-      colaboraciones y oportunidades dentro del desarrollo de software.
+      Escribime con tu idea o tu problema. Te respondo con preguntas concretas y próximos pasos.
     </p>
 
     <div class="mt-14 grid grid-cols-2 gap-3 min-[820px]:grid-cols-12">
@@ -122,7 +121,10 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
         style="--reveal-delay: 150ms;"
       >
         <div class="flex items-center justify-between gap-3">
-          <span class="meta">{site.location}</span>
+          <span class="meta inline-flex items-center gap-2">
+            <Icon name="obelisco" size={14} strokeWidth={1.2} class="text-secondary" />
+            {site.location}
+          </span>
           <span class="meta inline-flex items-center gap-2 normal-case tracking-[0.08em]">
             <span class="size-1.5 animate-pulse-dot rounded-full bg-paper" aria-hidden="true"></span>
             Hora local
@@ -167,10 +169,24 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
 
       <div class="flex flex-wrap items-center gap-5">
         <a
+          href="/#proyectos"
+          data-umami-event="proyectos-footer"
+          class="link-underline py-2 text-[0.8rem] text-secondary transition-colors hover:text-paper"
+        >
+          Proyectos
+        </a>
+        <a
           href="/servicios/"
           class="link-underline py-2 text-[0.8rem] text-secondary transition-colors hover:text-paper"
         >
           Servicios
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          data-umami-event="email"
+          class="link-underline py-2 text-[0.8rem] text-secondary transition-colors hover:text-paper"
+        >
+          Contacto
         </a>
         <a
           href={site.github}
@@ -189,13 +205,6 @@ const contactHref = site.email ? `mailto:${site.email}` : site.github;
           class="link-underline py-2 text-[0.8rem] text-secondary transition-colors hover:text-paper"
         >
           LinkedIn
-        </a>
-        <a
-          href={`mailto:${site.email}`}
-          data-umami-event="email"
-          class="link-underline py-2 text-[0.8rem] text-secondary transition-colors hover:text-paper"
-        >
-          Email
         </a>
         <a
           href="/privacidad/"

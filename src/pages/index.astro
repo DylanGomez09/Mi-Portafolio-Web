@@ -3,10 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
-import Skills from '../components/Skills.astro';
 import Projects from '../components/Projects.astro';
-import Mentions from '../components/Mentions.astro';
-import Process from '../components/Process.astro';
 import Footer from '../components/Footer.astro';
 import {
   personSchema,
@@ -17,7 +14,7 @@ import {
 
 const title = 'Dylan Gómez — Desarrollador Full Stack en Buenos Aires';
 const description =
-  'Portfolio de Dylan Gómez, desarrollador Full Stack en Buenos Aires. Aplicaciones web y móviles, software a medida e IA para PyMEs y emprendedores.';
+  'Portfolio de Dylan Gómez, desarrollador Full Stack en Buenos Aires. Construyo software para ordenar la operación de un negocio: web, móvil y backend.';
 
 const schema = [
   personSchema,
@@ -33,10 +30,7 @@ const schema = [
   <main id="contenido">
     <Hero />
     <About />
-    <Skills />
     <Projects />
-    <Mentions />
-    <Process />
   </main>
 
   <Footer />

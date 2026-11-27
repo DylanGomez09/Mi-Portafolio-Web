@@ -15,7 +15,6 @@ interface Props {
   image?: string;
   imageAlt?: string;
   noindex?: boolean;
-  preloadHero?: boolean;
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -26,7 +25,6 @@ const {
   image = '/images/og.jpg',
   imageAlt = 'Dylan Gómez, desarrollador full stack en Buenos Aires',
   noindex = false,
-  preloadHero = true,
   schema,
 } = Astro.props;
 
@@ -78,17 +76,6 @@ const bingVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION || '').t
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="application-name" content={site.name} />
     <meta name="apple-mobile-web-app-title" content={site.name} />
-    {preloadHero && (
-      <link
-        rel="preload"
-        as="image"
-        href={site.heroPhoto}
-        imagesrcset={site.heroPhotoSrcset}
-        imagesizes={site.heroPhotoSizes}
-        fetchpriority="high"
-      />
-    )}
-
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content={site.name} />
@@ -154,6 +141,7 @@ const bingVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION || '').t
       Saltar al contenido
     </a>
 
+    <div class="ambient" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="spotlight" aria-hidden="true" data-spotlight></div>
 
@@ -213,14 +201,11 @@ const bingVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION || '').t
       // ——— Header, parallax y scroll en un solo frame ———
       const header = document.getElementById('site-header');
       const hero = document.getElementById('inicio');
-      const parallaxPhoto = document.querySelector<HTMLElement>('[data-parallax-photo]');
       const parallaxText = document.querySelector<HTMLElement>('[data-parallax-text]');
 
       let heroHeight = hero?.offsetHeight ?? window.innerHeight;
       let viewportHeight = Math.max(window.innerHeight, 1);
       let headerThreshold = heroHeight * 0.55;
-      // El retrato sólo hace parallax en desktop: en mobile está en flujo.
-      let photoParallax = window.matchMedia('(min-width: 820px)').matches;
       let scrollFrame = 0;
 
       const updateScroll = () => {
@@ -231,18 +216,13 @@ const bingVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION || '').t
           if (header.dataset.pastHero !== nextValue) header.dataset.pastHero = nextValue;
         }
 
-        if (reduceMotion || (!parallaxPhoto && !parallaxText)) return;
+        if (reduceMotion || !parallaxText) return;
 
         const progress = Math.min(window.scrollY / viewportHeight, 1);
 
         // Fuera del hero no hay nada que mover: evitamos escrituras por frame.
         if (progress >= 1) return;
 
-        if (parallaxPhoto) {
-          parallaxPhoto.style.transform = photoParallax
-            ? `translate3d(0, ${(progress * 46).toFixed(2)}px, 0)`
-            : '';
-        }
         if (parallaxText) {
           parallaxText.style.transform = `translate3d(0, ${(progress * 24).toFixed(2)}px, 0)`;
         }
@@ -256,8 +236,6 @@ const bingVerification = (import.meta.env.PUBLIC_BING_SITE_VERIFICATION || '').t
         heroHeight = hero?.offsetHeight ?? window.innerHeight;
         viewportHeight = Math.max(window.innerHeight, 1);
         headerThreshold = heroHeight * 0.55;
-        photoParallax = window.matchMedia('(min-width: 820px)').matches;
-        if (!photoParallax && parallaxPhoto) parallaxPhoto.style.transform = '';
         requestScrollUpdate();
       };
 
