@@ -8,7 +8,7 @@ const copy = t.ui.footer;
 const contactHref = t.site.email ? `mailto:${t.site.email}` : t.site.github;
 ---
 
-<footer id="contacto" class="relative overflow-hidden pb-8 pt-16 sm:pt-20 lg:pt-24">
+<footer id="contacto" class="relative overflow-hidden bg-ink pb-8 pt-16 sm:pt-20 lg:pt-24">
   <div class="container-editorial">
     <div class="section-rule" aria-hidden="true" data-reveal-rule></div>
 
@@ -47,22 +47,23 @@ const contactHref = t.site.email ? `mailto:${t.site.email}` : t.site.github;
 
     <div class="mt-14 grid grid-cols-2 gap-3 min-[820px]:grid-cols-12">
       <a
-        href={localizedPath(locale, '/#proyectos')}
+        href={contactHref}
+        data-umami-event="email-card"
         class="card-bento group flex min-h-[160px] flex-col justify-between p-5 sm:p-6 min-[820px]:col-span-4"
         data-reveal
       >
         <div class="flex items-center justify-between gap-3">
-          <span class="meta">{copy.work}</span>
+          <span class="meta">{copy.contact}</span>
           <Icon
             name="arrow-up-right"
             size={15}
             class="text-secondary transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper"
           />
         </div>
-        <div class="flex items-end justify-between gap-3">
-          <span class="text-[1.45rem] font-extrabold tracking-[-0.035em] text-paper min-[380px]:text-[1.55rem]">{copy.projects}</span>
-          <span class="font-mono text-[0.75rem] text-secondary">
-            {String(t.projects.length).padStart(2, '0')}
+        <div>
+          <span class="block text-[1.55rem] font-extrabold tracking-[-0.035em] text-paper">Email</span>
+          <span class="mt-1 block break-all font-mono text-[0.75rem] leading-snug text-secondary">
+            {t.site.email}
           </span>
         </div>
       </a>
@@ -163,7 +164,7 @@ const contactHref = t.site.email ? `mailto:${t.site.email}` : t.site.github;
   </div>
 
   <div
-    class="relative z-10 mt-[calc(clamp(2.5rem,12vw,10rem)+2rem)] border-t border-line bg-ink py-6"
+    class="relative z-10 mt-[calc(clamp(2.5rem,12vw,10rem)+2rem)] border-t border-line py-6"
     data-reveal
     style="--reveal-delay: 80ms;"
   >

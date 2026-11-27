@@ -270,6 +270,8 @@ export const en: Translations = {
       openNewTab: 'opens in a new tab',
       viewAria: 'View {title} ({newTab})',
       codeAria: 'View the code for {title} on GitHub ({newTab})',
+      bridge: 'Have a project in mind?',
+      bridgeCta: 'Get in touch',
     },
     mentions: {
       newTab: '(opens in a new tab)',

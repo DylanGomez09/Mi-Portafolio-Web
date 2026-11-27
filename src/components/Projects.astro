@@ -7,6 +7,7 @@ import SectionHeading from './SectionHeading.astro';
 const t = translationsFor(localeOf(Astro.currentLocale));
 const copy = t.ui.projects;
 const filterLabels = copy.filterLabels as Record<string, string>;
+const contactHref = t.site.email ? `mailto:${t.site.email}` : '#contacto';
 
 const countFor = (filter: string) =>
   filter === 'Todos'
@@ -139,6 +140,18 @@ const fill = (template: string, values: Record<string, string>) =>
           </article>
         ))
       }
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-2" data-reveal style="--reveal-delay: 60ms;">
+      <p class="meta">{copy.bridge}</p>
+      <a
+        href={contactHref}
+        class="link-underline inline-flex items-center gap-1.5 py-1 text-sm font-medium text-paper"
+        data-umami-event="proyectos-email"
+      >
+        {copy.bridgeCta}
+        <Icon name="arrow-up-right" size={13} strokeWidth={2} />
+      </a>
     </div>
 
     <Mentions />

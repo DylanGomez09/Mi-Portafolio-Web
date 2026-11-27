@@ -109,6 +109,8 @@ export const es = {
       openNewTab: 'se abre en otra pestaña',
       viewAria: 'Ver {title} ({newTab})',
       codeAria: 'Ver el código de {title} en GitHub ({newTab})',
+      bridge: '¿Tenés un proyecto en mente?',
+      bridgeCta: 'Escribime',
     },
     mentions: {
       newTab: '(se abre en otra pestaña)',
