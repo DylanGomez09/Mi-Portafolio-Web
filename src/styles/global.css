@@ -118,7 +118,8 @@
   }
 
   .section-title sup {
-    @apply relative -top-[2.2em] ml-2 inline-block font-mono text-[0.24em] font-medium tracking-[0.14em] text-secondary;
+    /* El reset de Tailwind deja `sup` con line-height: 0; sin esto el número no se ve. */
+    @apply relative -top-[2.2em] ml-2 inline-block font-mono text-[0.24em] font-medium leading-none tracking-[0.14em] text-secondary;
     vertical-align: baseline;
   }
 
@@ -485,6 +486,19 @@
   .hero-eyebrow-anim {
     animation: hero-text 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+}
+
+/* Con el hero ya pasado, el header deja de ser translúcido para que los links
+   se lean aunque haya contenido scrolleando debajo. */
+header[data-past-hero='true'] {
+  background: linear-gradient(
+    to bottom,
+    #050505 0%,
+    rgb(5 5 5 / 0.96) 60%,
+    rgb(5 5 5 / 0.88) 100%
+  );
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 @keyframes hero-photo {
