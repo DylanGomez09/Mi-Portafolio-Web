@@ -104,6 +104,7 @@ export type Project = {
   categories: Category[];
   kind: string;
   featured?: boolean;
+  highlight?: string;
   client?: boolean;
   description: string;
   tech: string[];
@@ -126,8 +127,9 @@ export const projects: Project[] = [
     categories: ["Web", "IA"],
     kind: "App web · IA",
     featured: true,
+    highlight: "+900 visitas / día",
     description:
-      "Adaptá tu CV a una oferta y mirá cómo lo lee un filtro ATS: puntaje, palabras clave faltantes y una versión reescrita sin inventar datos. Más de 900 visitas en un día.",
+      "Adaptá tu CV a una oferta y mirá cómo lo lee un filtro ATS: puntaje, palabras clave faltantes y una versión reescrita sin inventar datos.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Gemini API", "Groq"],
     demo: "https://www.alinea-ats.online/",
   },

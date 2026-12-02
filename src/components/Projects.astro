@@ -74,10 +74,19 @@ const fill = (template: string, values: Record<string, string>) =>
                 <span>{project.kind}</span>
               </p>
 
-              {project.featured && (
-                <span class="rounded-full border border-paper/30 px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-paper">
-                  {copy.featured}
-                </span>
+              {(project.highlight || project.featured) && (
+                <div class="flex flex-wrap items-center gap-2">
+                  {project.highlight && (
+                    <span class="rounded-full bg-paper px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink">
+                      {project.highlight}
+                    </span>
+                  )}
+                  {project.featured && (
+                    <span class="rounded-full border border-paper/30 px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-paper">
+                      {copy.featured}
+                    </span>
+                  )}
+                </div>
               )}
             </div>
 

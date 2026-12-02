@@ -9,11 +9,12 @@ import {
 } from '../data/portfolio';
 import type { Translations } from './es';
 
-const projectCopy: Record<string, { kind: string; description: string }> = {
+const projectCopy: Record<string, { kind: string; description: string; highlight?: string }> = {
   alinea: {
     kind: 'Web app · AI',
+    highlight: '+900 visits / day',
     description:
-      'Tailor your CV to a job posting and see how an ATS filter reads it: score, missing keywords and a rewritten version that never invents data. Over 900 visits in one day.',
+      'Tailor your CV to a job posting and see how an ATS filter reads it: score, missing keywords and a rewritten version that never invents data.',
   },
   barra: {
     kind: 'SaaS',
@@ -97,6 +98,7 @@ export const en: Translations = {
       ...project,
       kind: copy?.kind ?? project.kind,
       description: copy?.description ?? project.description,
+      highlight: copy?.highlight ?? project.highlight,
       tech: project.tech.map((item) => (item === 'IA' ? 'AI' : item)),
     };
   }),
