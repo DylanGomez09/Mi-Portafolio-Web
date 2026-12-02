@@ -128,7 +128,7 @@ export const projects: Project[] = [
     featured: true,
     description:
       "Adaptá tu CV a una oferta y mirá cómo lo lee un filtro ATS: puntaje, palabras clave faltantes y una versión reescrita sin inventar datos. Más de 900 visitas en un día.",
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Gemini API"],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Gemini API", "Groq"],
     demo: "https://www.alinea-ats.online/",
   },
   {
