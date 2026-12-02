@@ -121,6 +121,17 @@ export const projectFilters: Array<"Todos" | Category> = [
 
 export const projects: Project[] = [
   {
+    slug: "alinea",
+    title: "alinea",
+    categories: ["Web", "IA"],
+    kind: "App web · IA",
+    featured: true,
+    description:
+      "Adaptá tu CV a una oferta y mirá cómo lo lee un filtro ATS: puntaje, palabras clave faltantes y una versión reescrita sin inventar datos. Más de 900 visitas en un día.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Gemini API"],
+    demo: "https://www.alinea-ats.online/",
+  },
+  {
     slug: "barra",
     title: "BARRA",
     categories: ["SaaS"],

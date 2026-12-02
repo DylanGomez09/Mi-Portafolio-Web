@@ -10,6 +10,11 @@ import {
 import type { Translations } from './es';
 
 const projectCopy: Record<string, { kind: string; description: string }> = {
+  alinea: {
+    kind: 'Web app · AI',
+    description:
+      'Tailor your CV to a job posting and see how an ATS filter reads it: score, missing keywords and a rewritten version that never invents data. Over 900 visits in one day.',
+  },
   barra: {
     kind: 'SaaS',
     description:
