@@ -49,7 +49,7 @@ const contactHref = t.site.email ? `mailto:${t.site.email}` : t.site.github;
       <a
         href={contactHref}
         data-umami-event="email-card"
-        class="card-bento group flex min-h-[160px] flex-col justify-between p-5 sm:p-6 min-[820px]:col-span-4"
+        class="card-bento group flex min-h-[160px] flex-col justify-between p-5 sm:p-6 min-[820px]:col-span-3"
         data-reveal
       >
         <div class="flex items-center justify-between gap-3">
@@ -73,7 +73,7 @@ const contactHref = t.site.email ? `mailto:${t.site.email}` : t.site.github;
         target="_blank"
         rel="noopener noreferrer"
         data-umami-event="linkedin"
-        class="card-bento group flex min-h-[160px] flex-col justify-between p-5 sm:p-6 min-[820px]:col-span-4"
+        class="card-bento group flex min-h-[160px] flex-col justify-between p-5 sm:p-6 min-[820px]:col-span-3"
         data-reveal
         style="--reveal-delay: 50ms;"
       >
@@ -98,7 +98,7 @@ const contactHref = t.site.email ? `mailto:${t.site.email}` : t.site.github;
         target="_blank"
         rel="noopener noreferrer"
         data-umami-event="github"
-        class="card-bento group col-span-2 flex min-h-[180px] flex-col justify-between p-5 sm:p-6 min-[820px]:col-span-4"
+        class="card-bento group col-span-2 flex min-h-[180px] flex-col justify-between p-5 sm:p-6 min-[820px]:col-span-3"
         data-reveal
         style="--reveal-delay: 100ms;"
       >
@@ -114,6 +114,31 @@ const contactHref = t.site.email ? `mailto:${t.site.email}` : t.site.github;
           <span class="block text-[1.55rem] font-extrabold tracking-[-0.035em] text-paper">GitHub</span>
           <span class="mt-1 block font-mono text-[0.75rem] uppercase tracking-[0.08em] text-secondary">
             /DylanGomez09
+          </span>
+        </div>
+      </a>
+
+      <a
+        href={t.site.x}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-umami-event="x"
+        class="card-bento group col-span-2 flex min-h-[180px] flex-col justify-between p-5 sm:p-6 min-[820px]:col-span-3"
+        data-reveal
+        style="--reveal-delay: 125ms;"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <span class="meta">{copy.network}</span>
+          <Icon
+            name="x"
+            size={14}
+            class="text-secondary transition-colors group-hover:text-paper"
+          />
+        </div>
+        <div>
+          <span class="block text-[1.55rem] font-extrabold tracking-[-0.035em] text-paper">X</span>
+          <span class="mt-1 block font-mono text-[0.75rem] uppercase tracking-[0.08em] text-secondary">
+            @dylangomez_dev
           </span>
         </div>
       </a>
@@ -211,6 +236,15 @@ const contactHref = t.site.email ? `mailto:${t.site.email}` : t.site.github;
           class="link-underline py-2 text-[0.8rem] text-secondary transition-colors hover:text-paper"
         >
           LinkedIn
+        </a>
+        <a
+          href={t.site.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-umami-event="x"
+          class="link-underline py-2 text-[0.8rem] text-secondary transition-colors hover:text-paper"
+        >
+          X
         </a>
         <a
           href={localizedPath(locale, '/privacidad/')}

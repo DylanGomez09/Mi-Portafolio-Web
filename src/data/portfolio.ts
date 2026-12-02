@@ -11,6 +11,7 @@ export const site = {
   website: "https://www.dylangomez.online",
   github: "https://github.com/DylanGomez09",
   linkedin: "https://www.linkedin.com/in/dylangomez09/",
+  x: "https://x.com/dylangomez_dev",
   availability: "Disponible para proyectos",
   email: "gomezdylan354@gmail.com",
   photo: "/images/about-1200.webp",

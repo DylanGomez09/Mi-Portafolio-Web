@@ -34,6 +34,7 @@ export const es = {
     website: String(site.website),
     github: String(site.github),
     linkedin: String(site.linkedin),
+    x: String(site.x),
     availability: String(site.availability),
     email: String(site.email),
     photo: String(site.photo),

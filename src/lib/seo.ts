@@ -66,7 +66,7 @@ export const personSchema = (locale: LocaleInput = 'es') => {
       addressLocality: t.site.location,
       addressCountry: 'AR',
     },
-    sameAs: [t.site.github, t.site.linkedin],
+    sameAs: [t.site.github, t.site.linkedin, t.site.x],
     knowsAbout: skills,
     knowsLanguage: ['es', 'en'],
     hasOccupation: {
